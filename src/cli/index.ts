@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { Command } from "commander";
+import { runGenerateSourceCommand } from "../generators/source-shaped";
 
 const program = new Command();
 
@@ -104,6 +105,19 @@ program
   .option("-o, --output <path>", "Output directory", "./sources/")
   .action(async (dataset, options) => {
     console.log(`harvest ${dataset} — not yet implemented`, options);
+  });
+
+// ─── GENERATE-SOURCE ─────────────────────────────────────────────
+program
+  .command("generate-source")
+  .description(
+    "Generate synthetic source-shaped legacy exports (one CSV per legacy table, a manifest and answer keys)"
+  )
+  .requiredOption("-p, --profile <name>", "Profile: fixture, small, mid or large")
+  .requiredOption("-o, --out <dir>", "Output directory (a folder per profile is created inside)")
+  .option("--seed <n>", "Integer seed; the same seed gives byte-identical output", "20261207")
+  .action((options) => {
+    process.exitCode = runGenerateSourceCommand(options);
   });
 
 // ─── ONBOARD ─────────────────────────────────────────────────────
