@@ -18,7 +18,7 @@ import {
   loadIpProfile,
   runGenerateIpPortfolioCommand,
 } from "../../src/generators/ip-portfolio";
-import { buildLayout } from "../../src/generators/ip-portfolio/portfolio";
+import { assetFactsFor, buildLayout, dayToIso } from "../../src/generators/ip-portfolio/portfolio";
 import { PLANT_TYPES, PlantType } from "../../src/generators/ip-portfolio/plants";
 import {
   IP_TYPES,
@@ -393,6 +393,27 @@ describe("asset rows follow the golden fact shapes", () => {
       check(Date.parse(t.trigger_date) < asOf, "trigger in the future", t.task_id);
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe("renewal anniversaries", () => {
+  it("every in-force renewal falls on the month and day of the date it is counted from, month ends included", () => {
+    const profile = loadIpProfile("ip-portfolio-small");
+    const wrong: string[] = [];
+    let monthEnds = 0;
+    for (const seed of [20261207, 7]) {
+      const layout = buildLayout(profile, "base", seed);
+      for (let i = 0; i < layout.typeOf.length; i++) {
+        const f = assetFactsFor(profile, layout, seed, i);
+        if (f.state !== "IN_FORCE" || f.nextRenewal === null) continue;
+        const from = f.ipType === "TRADEMARK" ? f.registration : f.filing;
+        const due = dayToIso(f.nextRenewal);
+        if (Number(due.slice(8)) > 28) monthEnds++;
+        if (dayToIso(from as number).slice(5) !== due.slice(5)) wrong.push(`${f.assetId} ${dayToIso(from as number)} -> ${due}`);
+      }
+    }
+    expect(monthEnds).toBeGreaterThan(100);
+    expect(wrong).toEqual([]);
   });
 });
 

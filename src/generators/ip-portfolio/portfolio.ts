@@ -164,7 +164,9 @@ const RENEWAL_TERM_YEARS: Record<IpType, number> = { TRADEMARK: 10, PATENT: 1, D
 
 function addYears(day: number, years: number): number {
   const { y, m, d } = civilFromDays(day);
-  return daysFromCivil(y + years, m, Math.min(d, 28));
+  // Keep the day unless the target month is shorter (29 February in a common year).
+  const monthLength = new Date(Date.UTC(y + years, m, 0)).getUTCDate();
+  return daysFromCivil(y + years, m, Math.min(d, monthLength));
 }
 
 function weighted(list: readonly WeightedFilingType[], u: number): FilingTypeDef {
@@ -210,6 +212,9 @@ export function assetFactsFor(profile: IpProfileSpec, layout: PortfolioLayout, s
     lifecycle = "IN_FORCE";
     // Patent annuities fall due yearly, so the next one is within a year; trademark and design terms are longer.
     nextRenewal = AS_OF_DAY + rng.int(185, ipType === "PATENT" ? 364 : 1100);
+    // No renewal on 29 February: its anniversary in a common year is the 28th, so the facts and the due date would disagree.
+    const renewal = civilFromDays(nextRenewal);
+    if (renewal.m === 2 && renewal.d === 29) nextRenewal -= 1;
     if (ipType === "TRADEMARK") {
       stageCode = "REGISTERED";
       registration = addYears(nextRenewal, -10 * rng.int(1, 2));
