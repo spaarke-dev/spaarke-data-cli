@@ -2,6 +2,7 @@
 
 import { Command } from "commander";
 import { runGenerateSourceCommand } from "../generators/source-shaped";
+import { runGenerateIpPortfolioCommand } from "../generators/ip-portfolio";
 
 const program = new Command();
 
@@ -118,6 +119,20 @@ program
   .option("--seed <n>", "Integer seed; the same seed gives byte-identical output", "20261207")
   .action((options) => {
     process.exitCode = runGenerateSourceCommand(options);
+  });
+
+// ─── GENERATE-IP-PORTFOLIO ───────────────────────────────────────
+program
+  .command("generate-ip-portfolio")
+  .description(
+    "Generate a synthetic IP portfolio, its expected open Tasks (the true docket) and an old-docket export with planted discrepancies and a plants-manifest.json"
+  )
+  .requiredOption("-p, --profile <name>", "Profile: ip-portfolio-small or ip-portfolio-mid")
+  .requiredOption("-o, --out <dir>", "Output directory (a folder per profile and scenario is created inside)")
+  .option("--scenario <name>", "Scenario: base or stress (open-Task and old-docket density)", "base")
+  .option("--seed <n>", "Integer seed; the same seed gives byte-identical output", "20261207")
+  .action((options) => {
+    process.exitCode = runGenerateIpPortfolioCommand(options);
   });
 
 // ─── ONBOARD ─────────────────────────────────────────────────────
