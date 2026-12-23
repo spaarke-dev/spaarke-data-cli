@@ -46,6 +46,7 @@ spaarke-data reset      # Reset environment (wipe + reload)
 spaarke-data schema     # Inspect and export Dataverse schema
 spaarke-data harvest    # Download open legal datasets
 spaarke-data onboard    # Customer onboarding — import from external sources
+spaarke-data generate-source  # Synthetic source-shaped legacy exports (fixture|small|mid|large) with planted defects and answer keys
 ```
 
 Use `--help` on any command for full options.
