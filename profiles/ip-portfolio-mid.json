@@ -1,0 +1,22 @@
+{
+  "name": "ip-portfolio-mid",
+  "description": "Mid IP portfolio for the rules engine: the owner reference firm, 138,000 assets (volume model section 4.1), exact per-type and per-state counts.",
+  "volumeModel": "spaarke-rules-engine-r1 notes/volume-model.md sections 3, 4.1, 4.2",
+  "assets": {
+    "TRADEMARK": { "active": 10000, "inForce": 50000, "closed": 30000 },
+    "PATENT": { "active": 10000, "inForce": 20000, "closed": 10000 },
+    "DESIGN": { "active": 2500, "inForce": 2500, "closed": 3000 }
+  },
+  "scenarios": {
+    "base": { "openTasksPerActive": 5, "openTasksPerInForce": 1.5, "oldDocketRowsPerOpenTask": 1.0 },
+    "stress": { "openTasksPerActive": 10, "openTasksPerInForce": 3.0, "oldDocketRowsPerOpenTask": 1.5 }
+  },
+  "plantRates": {
+    "missingTask": 0.004,
+    "wrongDate": 0.005,
+    "extraTask": 0.003,
+    "wrongAttorney": 0.003,
+    "closedButOpen": 0.006
+  },
+  "attorneys": 120
+}

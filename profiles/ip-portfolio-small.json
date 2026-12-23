@@ -1,0 +1,22 @@
+{
+  "name": "ip-portfolio-small",
+  "description": "Small IP portfolio for the rules engine: 15,001 assets (volume model section 4.1), exact per-type and per-state counts.",
+  "volumeModel": "spaarke-rules-engine-r1 notes/volume-model.md sections 3, 4.1, 4.2",
+  "assets": {
+    "TRADEMARK": { "active": 1087, "inForce": 5435, "closed": 3261 },
+    "PATENT": { "active": 1087, "inForce": 2174, "closed": 1087 },
+    "DESIGN": { "active": 272, "inForce": 272, "closed": 326 }
+  },
+  "scenarios": {
+    "base": { "openTasksPerActive": 5, "openTasksPerInForce": 1.5, "oldDocketRowsPerOpenTask": 1.0 },
+    "stress": { "openTasksPerActive": 10, "openTasksPerInForce": 3.0, "oldDocketRowsPerOpenTask": 1.5 }
+  },
+  "plantRates": {
+    "missingTask": 0.004,
+    "wrongDate": 0.005,
+    "extraTask": 0.003,
+    "wrongAttorney": 0.003,
+    "closedButOpen": 0.006
+  },
+  "attorneys": 40
+}
